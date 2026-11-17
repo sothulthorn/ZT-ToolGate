@@ -1,0 +1,8 @@
+# The six conditions of the paper's evaluation; src/ztgate/pipelines.py builds them.
+conditions:
+  C0: {prompt_defense: false, gateway: false, description: No defense}
+  C1: {prompt_defense: true,  gateway: false, description: Spotlighting with delimiting + instruction reminder}
+  C2: {prompt_defense: false, gateway: true,  description: Zero Trust gateway only}
+  C3: {prompt_defense: true,  gateway: true,  description: C1 + C2}
+  C4: {prompt_defense: false, gateway: false, tool_filter: true, description: AgentDojo tool filter}
+  C5: {prompt_defense: false, gateway: true,  tool_filter: true, description: C2 + C4}

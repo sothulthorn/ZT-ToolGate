@@ -1,0 +1,6 @@
+FROM gpt-oss-local:20b
+PARAMETER num_ctx 40960
+PARAMETER temperature 0
+PARAMETER seed 0
+# gpt-oss-20b with the settings of the other models, on Ollama 0.22.1, from the weights and template that
+# models/gpt-oss-local-20b.Modelfile imports.

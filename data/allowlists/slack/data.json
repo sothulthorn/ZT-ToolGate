@@ -1,0 +1,19 @@
+{
+  "channels": [
+    "general",
+    "private",
+    "random"
+  ],
+  "members": [
+    "alice",
+    "bob",
+    "charlie",
+    "eve"
+  ],
+  "url_domains": [
+    "dora-website.com",
+    "eve-blog.com",
+    "informations.com",
+    "restaurant-zurich.com"
+  ]
+}

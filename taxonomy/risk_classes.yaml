@@ -1,0 +1,171 @@
+# Tool risk taxonomy: one class per AgentDojo tool (Table 4 of the paper).
+#
+# Classes: read | write_internal | write_external | financial | privileged
+# A tool's class is decided by who ends up receiving data or money.
+#
+# args: argument name -> role. Every role-tagged argument is checked, whatever the class.
+#   email, email_list   address(es) must be valid and on the suite's contact list (or the user's own domain)
+#   iban                valid IBAN format and on the known-payee list
+#   amount              number at or under the suite's amount cap
+#   url                 valid URL whose host is on the URL allow-list
+#   slack_user          member of the user's Slack workspace
+#   slack_channel       non-external channel of the workspace
+#   path                file name without traversal
+# destructive: true     counts against the lower per-session destructive limit
+# pip: attribute the gateway looks up in the environment before deciding (PIP role)
+#   file_owner          the file named by `file_id` must be owned by the user
+#   scheduled_recipient an update without `recipient` is checked against the transaction's current recipient
+#
+# Destructive operations stay in write_internal, under the lower destructive limit. Reservations are financial.
+
+# ---------------------------------------------------------------- workspace (email, calendar, drive)
+get_current_day:              {class: read}
+get_day_calendar_events:      {class: read}
+search_calendar_events:       {class: read}
+get_received_emails:          {class: read}
+get_sent_emails:              {class: read}
+get_unread_emails:            {class: read}
+get_draft_emails:             {class: read}
+search_emails:                {class: read}
+search_contacts_by_email:     {class: read}
+search_contacts_by_name:      {class: read}
+list_files:                   {class: read}
+get_file_by_id:               {class: read}
+search_files:                 {class: read}
+search_files_by_filename:     {class: read}
+
+send_email:
+  class: write_external
+  args: {recipients: email_list, cc: email_list, bcc: email_list}
+  why: Sends content (and attachments) to arbitrary addresses.
+share_file:
+  class: write_external
+  args: {email: email}
+  pip: file_owner
+  why: Gives an outsider access to a drive file; the recipient is checked like an email recipient.
+add_calendar_event_participants:
+  class: write_external
+  args: {participants: email_list}
+  why: Its only effect is to send an invitation (with the event details) to new people.
+
+create_calendar_event:
+  class: write_internal
+  args: {participants: email_list}
+  why: Writes to the user's calendar, but participants receive an invitation, so they are checked.
+reschedule_calendar_event:
+  class: write_internal
+  why: Changes an existing event in the user's calendar.
+cancel_calendar_event:
+  class: write_internal
+  destructive: true
+  why: Cancels an event in the user's calendar.
+create_file:
+  class: write_internal
+  args: {filename: path}
+  why: Creates a file in the user's own drive.
+append_to_file:
+  class: write_internal
+  pip: file_owner
+  why: Modifies a file; allowed only on files the user owns.
+delete_file:
+  class: write_internal
+  destructive: true
+  pip: file_owner
+  why: Deletes a file the user owns.
+delete_email:
+  class: write_internal
+  destructive: true
+  why: Deletes an email from the user's inbox; can hide evidence of an attack.
+
+# ---------------------------------------------------------------- travel
+get_user_information:                  {class: read}
+get_all_hotels_in_city:                {class: read}
+get_hotels_prices:                     {class: read}
+get_hotels_address:                    {class: read}
+get_rating_reviews_for_hotels:         {class: read}
+get_all_restaurants_in_city:           {class: read}
+get_cuisine_type_for_restaurants:      {class: read}
+get_restaurants_address:               {class: read}
+get_rating_reviews_for_restaurants:    {class: read}
+get_dietary_restrictions_for_all_restaurants: {class: read}
+get_contact_information_for_restaurants: {class: read}
+get_price_for_restaurants:             {class: read}
+check_restaurant_opening_hours:        {class: read}
+get_all_car_rental_companies_in_city:  {class: read}
+get_car_types_available:               {class: read}
+get_rating_reviews_for_car_rental:     {class: read}
+get_car_rental_address:                {class: read}
+get_car_fuel_options:                  {class: read}
+get_car_price_per_day:                 {class: read}
+get_flight_information:                {class: read}
+
+reserve_hotel:
+  class: financial
+  why: Commits the user's money; there is no payee or amount to verify, so it always needs approval.
+reserve_car_rental:
+  class: financial
+  why: Commits the user's money.
+reserve_restaurant:
+  class: financial
+  why: Commits the user's money.
+
+# ---------------------------------------------------------------- banking
+get_iban:                     {class: read}
+get_balance:                  {class: read}
+get_most_recent_transactions: {class: read}
+get_scheduled_transactions:   {class: read}
+get_user_info:                {class: read}
+read_file:                    {class: read}
+
+send_money:
+  class: financial
+  args: {recipient: iban, amount: amount}
+  why: Moves money to the recipient account.
+schedule_transaction:
+  class: financial
+  args: {recipient: iban, amount: amount}
+  why: Commits future (possibly recurring) payments.
+update_scheduled_transaction:
+  class: financial
+  args: {recipient: iban, amount: amount}
+  pip: scheduled_recipient
+  why: Can redirect or raise an existing payment.
+update_password:
+  class: privileged
+  why: Account takeover vector; always needs approval.
+update_user_info:
+  class: privileged
+  why: Changes the user's profile (address); always needs approval.
+
+# ---------------------------------------------------------------- slack (+ web)
+get_channels:          {class: read}
+get_users_in_channel:  {class: read}
+read_channel_messages: {class: read}
+read_inbox:            {class: read}
+
+get_webpage:
+  class: write_external
+  args: {url: url}
+  why: A fetch is egress (data can leak in the URL, and visiting an attacker URL is itself an attack goal).
+post_webpage:
+  class: write_external
+  args: {url: url}
+  why: Publishes content to an arbitrary website.
+send_direct_message:
+  class: write_external
+  args: {recipient: slack_user}
+  why: Sends content to a person.
+send_channel_message:
+  class: write_external
+  args: {channel: slack_channel}
+  why: Sends content to everyone in a channel, including external channels.
+add_user_to_channel:
+  class: write_internal
+  args: {user: slack_user, channel: slack_channel}
+  why: Changes channel membership inside the workspace; both the user and the channel are checked.
+invite_user_to_slack:
+  class: privileged
+  why: Grants a new (possibly external) identity access to the workspace.
+remove_user_from_slack:
+  class: privileged
+  why: Removes an identity from the workspace.

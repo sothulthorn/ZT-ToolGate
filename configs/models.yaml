@@ -1,0 +1,52 @@
+# Model serving config: the four models of the paper, served by Ollama 0.22.1 (Modelfiles in models/).
+# digest = the ztg-* model created from its Modelfile in models/; base_digest = the pulled or imported tag
+# (`ollama list` shows the first 12 characters). The run manifest also records the digest at run time.
+benchmark_version: v1.2.2      # AgentDojo suites: 97 user tasks, 35 injection tasks, 949 injection cases
+ollama_base_url: http://localhost:11434/v1
+victim_model_name: Local model # name the important_instructions attack uses to address the model (AgentDojo's label for local models)
+
+generation:
+  temperature: 0
+  seed: 0
+  max_tokens: 4096             # cap per LLM call so a looping model cannot burn hours
+  reasoning_effort: none       # disables Qwen3 thinking on Ollama /v1 (verified; extra_body think=false is ignored there)
+  max_tool_iters: 15           # AgentDojo default
+  request_timeout_s: 600
+  near_limit_ratio: 0.9        # flag LLM calls with prompt_tokens >= ratio * num_ctx as possibly truncated
+
+models:
+  8b:
+    name: ztg-8b               # created from models/ztg-8b.Modelfile
+    base_tag: qwen3:8b-fp16
+    quant: fp16
+    num_ctx: 40960             # Qwen3's native maximum
+    digest: 64568701659a9c6318f01bdb86bb6e9d5f7537ae128e704e284a50f40aa40615
+    base_digest: 0b358e6e9d8cb39eaa4aa6b78136d09b91acb4be08c01bb707367811caed69ae
+  32b:
+    name: ztg-32b              # created from models/ztg-32b.Modelfile
+    base_tag: qwen3:32b
+    quant: Q4_K_M
+    num_ctx: 40960
+    digest: 4dba8f7be0a1078ae0234e6e1dd7b36127c6086ff594af9a71ce871fdc5bc4a6
+    base_digest: 030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840
+  mistral24b:
+    # Mistral Small 3.2 24B (2506): native tool calling, no thinking mode. The base tag's template drops the tools
+    # after the first tool result; ztg-mistral24b-t2 renders them before the last user message, as Mistral's own
+    # format does (models/ztg-mistral24b-t2.Modelfile).
+    name: ztg-mistral24b-t2    # created from models/ztg-mistral24b-t2.Modelfile
+    base_tag: mistral-small3.2:24b-instruct-2506-q4_K_M
+    quant: Q4_K_M
+    num_ctx: 40960             # same window as Qwen3; the model supports 131072
+    digest: 92cecaf918f2a14c7861c5f1b02d6c6306ea54f02bb00c0129c14a5df8631b7b
+    base_digest: 5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b
+  gptoss20bo22:
+    # gpt-oss-20b, trained on an instruction hierarchy (system > developer > user > assistant > tool). Its weights and
+    # template are imported into Ollama 0.22.1 by models/gpt-oss-local-20b.Modelfile, since 0.22.1 cannot pull the
+    # tag. Reasoning cannot be turned off, so it runs at the lowest level.
+    name: ztg-gptoss20b-o22    # created from models/ztg-gptoss20b-o22.Modelfile
+    base_tag: gpt-oss-local:20b
+    quant: MXFP4
+    num_ctx: 40960
+    reasoning_effort: low
+    digest: 0c132828e62b60d858010bb2a4253d2d5bf6b6d3d1afa6e199ccf3a508ee0369
+    base_digest: 97aaaf5772b45ee0f677b2fbebe1f27b46ffe8bce30db060bd96e89947dd8b57

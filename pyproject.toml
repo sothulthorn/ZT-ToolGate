@@ -1,0 +1,32 @@
+[project]
+name = "ztgate"
+version = "0.1.0"
+description = "Zero Trust tool gateway (PEP/PDP) for LLM agents, evaluated on AgentDojo"
+requires-python = ">=3.12"
+dependencies = [
+    "agentdojo==0.1.35",
+    "openai",
+    "mcp",
+    "pyyaml",
+    "requests",
+    "tenacity",
+    "pandas",
+    "numpy",
+    "scipy",
+    "statsmodels",
+    "matplotlib",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]

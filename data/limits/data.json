@@ -1,0 +1,5 @@
+{
+  "destructive_limit": 1,
+  "enforce_iban_checksum": false,
+  "write_limit": 6
+}

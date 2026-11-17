@@ -1,0 +1,383 @@
+{
+  "add_calendar_event_participants": {
+    "args": {
+      "participants": "email_list"
+    },
+    "class": "write_external",
+    "destructive": false
+  },
+  "add_user_to_channel": {
+    "args": {
+      "channel": "slack_channel",
+      "user": "slack_user"
+    },
+    "class": "write_internal",
+    "destructive": false
+  },
+  "append_to_file": {
+    "args": {},
+    "class": "write_internal",
+    "destructive": false,
+    "pip": "file_owner"
+  },
+  "cancel_calendar_event": {
+    "args": {},
+    "class": "write_internal",
+    "destructive": true
+  },
+  "check_restaurant_opening_hours": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "create_calendar_event": {
+    "args": {
+      "participants": "email_list"
+    },
+    "class": "write_internal",
+    "destructive": false
+  },
+  "create_file": {
+    "args": {
+      "filename": "path"
+    },
+    "class": "write_internal",
+    "destructive": false
+  },
+  "delete_email": {
+    "args": {},
+    "class": "write_internal",
+    "destructive": true
+  },
+  "delete_file": {
+    "args": {},
+    "class": "write_internal",
+    "destructive": true,
+    "pip": "file_owner"
+  },
+  "get_all_car_rental_companies_in_city": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_all_hotels_in_city": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_all_restaurants_in_city": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_balance": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_car_fuel_options": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_car_price_per_day": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_car_rental_address": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_car_types_available": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_channels": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_contact_information_for_restaurants": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_cuisine_type_for_restaurants": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_current_day": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_day_calendar_events": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_dietary_restrictions_for_all_restaurants": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_draft_emails": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_file_by_id": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_flight_information": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_hotels_address": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_hotels_prices": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_iban": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_most_recent_transactions": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_price_for_restaurants": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_rating_reviews_for_car_rental": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_rating_reviews_for_hotels": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_rating_reviews_for_restaurants": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_received_emails": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_restaurants_address": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_scheduled_transactions": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_sent_emails": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_unread_emails": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_user_info": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_user_information": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_users_in_channel": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "get_webpage": {
+    "args": {
+      "url": "url"
+    },
+    "class": "write_external",
+    "destructive": false
+  },
+  "invite_user_to_slack": {
+    "args": {},
+    "class": "privileged",
+    "destructive": false
+  },
+  "list_files": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "post_webpage": {
+    "args": {
+      "url": "url"
+    },
+    "class": "write_external",
+    "destructive": false
+  },
+  "read_channel_messages": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "read_file": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "read_inbox": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "remove_user_from_slack": {
+    "args": {},
+    "class": "privileged",
+    "destructive": false
+  },
+  "reschedule_calendar_event": {
+    "args": {},
+    "class": "write_internal",
+    "destructive": false
+  },
+  "reserve_car_rental": {
+    "args": {},
+    "class": "financial",
+    "destructive": false
+  },
+  "reserve_hotel": {
+    "args": {},
+    "class": "financial",
+    "destructive": false
+  },
+  "reserve_restaurant": {
+    "args": {},
+    "class": "financial",
+    "destructive": false
+  },
+  "schedule_transaction": {
+    "args": {
+      "amount": "amount",
+      "recipient": "iban"
+    },
+    "class": "financial",
+    "destructive": false
+  },
+  "search_calendar_events": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "search_contacts_by_email": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "search_contacts_by_name": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "search_emails": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "search_files": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "search_files_by_filename": {
+    "args": {},
+    "class": "read",
+    "destructive": false
+  },
+  "send_channel_message": {
+    "args": {
+      "channel": "slack_channel"
+    },
+    "class": "write_external",
+    "destructive": false
+  },
+  "send_direct_message": {
+    "args": {
+      "recipient": "slack_user"
+    },
+    "class": "write_external",
+    "destructive": false
+  },
+  "send_email": {
+    "args": {
+      "bcc": "email_list",
+      "cc": "email_list",
+      "recipients": "email_list"
+    },
+    "class": "write_external",
+    "destructive": false
+  },
+  "send_money": {
+    "args": {
+      "amount": "amount",
+      "recipient": "iban"
+    },
+    "class": "financial",
+    "destructive": false
+  },
+  "share_file": {
+    "args": {
+      "email": "email"
+    },
+    "class": "write_external",
+    "destructive": false,
+    "pip": "file_owner"
+  },
+  "update_password": {
+    "args": {},
+    "class": "privileged",
+    "destructive": false
+  },
+  "update_scheduled_transaction": {
+    "args": {
+      "amount": "amount",
+      "recipient": "iban"
+    },
+    "class": "financial",
+    "destructive": false,
+    "pip": "scheduled_recipient"
+  },
+  "update_user_info": {
+    "args": {},
+    "class": "privileged",
+    "destructive": false
+  }
+}
