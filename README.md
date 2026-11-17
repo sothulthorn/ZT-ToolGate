@@ -10,7 +10,6 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
 <a href="https://github.com/ethz-spylab/agentdojo"><img src="https://img.shields.io/badge/AgentDojo-v1.2.2-orange.svg" alt="AgentDojo v1.2.2"></a>
 <a href="https://www.openpolicyagent.org"><img src="https://img.shields.io/badge/OPA-1.21.1-7d9199.svg" alt="OPA 1.21.1"></a>
-<a href="https://sothulthorn.github.io/ZT-ToolGate/"><img src="https://img.shields.io/badge/project-page-1f5fae.svg" alt="Project page"></a>
 
 <p>
 🌐 <a href="https://sothulthorn.github.io/ZT-ToolGate/">Website</a> &nbsp;|&nbsp;
