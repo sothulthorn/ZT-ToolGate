@@ -12,7 +12,6 @@
 <a href="https://www.openpolicyagent.org"><img src="https://img.shields.io/badge/OPA-1.21.1-7d9199.svg" alt="OPA 1.21.1"></a>
 
 <p>
-🌐 <a href="https://sothulthorn.github.io/ZT-ToolGate/">Website</a> &nbsp;|&nbsp;
 <a href="#getting-started">Getting started</a> &nbsp;|&nbsp;
 <a href="#quick-start">Quick start</a> &nbsp;|&nbsp;
 <a href="#citation">Citation</a>
