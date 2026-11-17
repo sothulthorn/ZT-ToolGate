@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ZT-ToolGate: a Zero Trust gateway that decides every tool call of an LLM agent before it runs, against indirect prompt injection.">
+  <meta name="keywords" content="Zero Trust, LLM agent, indirect prompt injection, policy enforcement, Model Context Protocol, AgentDojo">
+  <title>ZT-ToolGate: Securing Tool Access in LLM Agents</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <style>
+    body { font-family: 'Noto Sans', sans-serif; }
+    .publication-title, .publication-authors, .publication-venue, .teaser, .section .title { font-family: 'Google Sans', sans-serif; }
+    .publication-title { line-height: 1.25; }
+    .publication-name { color: #1f5fae; }
+    .publication-authors a { color: hsl(204, 86%, 53%) !important; }
+    .publication-authors a:hover { text-decoration: underline; }
+    .author-block { display: inline-block; margin: 0 0.25em; }
+    .publication-links { margin-top: 1rem; }
+    .link-block a, .link-block button { margin: 5px 3px; }
+    .teaser .hero-body { padding-top: 0; padding-bottom: 2.5rem; }
+    .teaser img, .figure img { width: 100%; height: auto; border-radius: 4px; }
+    .caption { font-size: 0.95rem; color: #4a4a4a; margin-top: 0.75rem; }
+    .section { padding: 2.5rem 1.5rem; }
+    .section.is-alt { background: #f7f8fa; }
+    .feature { height: 100%; }
+    .feature .icon { color: #1f5fae; margin-bottom: 0.5rem; }
+    .feature .title { margin-bottom: 0.5rem !important; }
+    .table th, .table td { vertical-align: middle; }
+    .table td.num, .table th.num { text-align: right; white-space: nowrap; }
+    .table .best { font-weight: 700; color: #1f5fae; }
+    .table td.name, .table th.name { white-space: nowrap; }
+    .results-table th { white-space: normal; }
+    .results-table .group-start { border-left: 1px solid #dbdbdb; }
+    .limits li { margin-bottom: 0.4rem; }
+    .footer { padding: 2rem 1.5rem; }
+    .footer .content { font-size: 0.9rem; }
+    @media (max-width: 768px) { .has-text-justified { text-align: left !important; } }
+  </style>
+</head>
+<body>
+
+<!-- Title, authors, links -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title"><span class="publication-name">ZT-ToolGate</span></h1>
+          <h2 class="title is-3 publication-title">Securing Tool Access in LLM Agents: A Zero Trust Gateway against Indirect Prompt Injection</h2>
+
+          <!-- Authors: replace with the authors' names, links and affiliations -->
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Author Name<sup>1</sup>,</span>
+            <span class="author-block">Author Name<sup>1</sup></span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Affiliation</span>
+          </div>
+
+          <div class="publication-links">
+            <span class="link-block">
+              <!-- Paper: replace with the paper's URL and remove `disabled` once it is published -->
+              <a class="button is-normal is-rounded is-dark" disabled title="Available when the paper is published">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper (coming soon)</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://github.com/sothulthorn/ZT-ToolGate" class="button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://github.com/sothulthorn/ZT-ToolGate#quick-start" class="button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-play"></i></span><span>Quick start</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="./static/images/architecture.png" alt="Architecture of ZT-ToolGate with the roles of NIST SP 800-207">
+      <h2 class="subtitle has-text-centered caption">
+        ZT-ToolGate treats every tool call as an access request from an untrusted subject. The PEP intercepts the call
+        (1) and asks the PDP (2&ndash;3); an allowed call runs (5a), and any other call returns a policy message to the
+        model (5b). In a deployment, calls held for approval go to the user.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- Abstract -->
+<section class="section is-alt">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            When an agent runs tools without confirming each call, it executes whatever calls a large language model
+            (LLM) makes, so indirect prompt injection can make it leak data or transfer funds. This paper presents
+            ZT-ToolGate, which applies NIST SP 800-207's Zero Trust principles to each tool call. Assuming that an
+            outside attacker's recipients reach the agent only through tool outputs, it decides each call before
+            execution by who would receive its data, funds, or access, using five risk classes and user-derived
+            allow-lists instead of a language model, and holds risky calls for the user's approval.
+          </p>
+          <p>
+            On AgentDojo with four open-weight models, one trained on an instruction hierarchy, and with held calls not
+            run, it lowered the attack success rate by 13.5&ndash;24.6 percentage points (pp) to 3.5&ndash;6.9%, more
+            than a prompt-level defense. It cost up to 14.7 pp of benign utility, approval requests in 15&ndash;22% of
+            benign sessions, and about 1 ms of policy decision time per call, and the reduction shrinks if users
+            approve held attacks. With AgentDojo's tool filter, which stopped different attacks, the rate fell to
+            1.4&ndash;2.3% at a further utility cost.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">How it works</h2>
+    <div class="columns is-multiline">
+      <div class="column is-half">
+        <div class="box feature">
+          <span class="icon is-large"><i class="fas fa-2x fa-shield-halved"></i></span>
+          <h3 class="title is-5">Per-call enforcement</h3>
+          <p>A policy enforcement point intercepts every tool call before it runs and asks a policy decision point
+            (Open Policy Agent) to allow it, deny it, or hold it for the user's approval.</p>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="box feature">
+          <span class="icon is-large"><i class="fas fa-2x fa-layer-group"></i></span>
+          <h3 class="title is-5">Five risk classes</h3>
+          <p>A tool's class depends on who ultimately receives its data or funds, not on its name. Each class has one
+            policy template, and the rules refer to arguments by role, never to tools by name.</p>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="box feature">
+          <span class="icon is-large"><i class="fas fa-2x fa-address-book"></i></span>
+          <h3 class="title is-5">User-derived allow-lists</h3>
+          <p>Recipients, payees, channels and web hosts are checked against lists built automatically from the user's
+            own history. Identifiers written in the user's request count as known for the session (intent binding).</p>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="box feature">
+          <span class="icon is-large"><i class="fas fa-2x fa-gauge-high"></i></span>
+          <h3 class="title is-5">No language model at decision time</h3>
+          <p>Fixed policies decide each call, so text in tool outputs cannot change them. A decision takes about
+            1 ms. The gateway runs in-process or as an MCP proxy.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="title is-4 has-text-centered" style="margin-top: 2rem;">Risk classes and policy templates</h3>
+    <div class="table-container">
+      <table class="table is-fullwidth is-striped is-hoverable">
+        <thead>
+          <tr><th class="name">Class</th><th class="num">AgentDojo tools</th><th>Examples</th><th>Policy template</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">Read</td><td class="num">44</td><td><code>get_balance</code>, <code>search_emails</code></td><td>Allow</td></tr>
+          <tr><td class="name">Write-internal</td><td class="num">8</td><td><code>create_file</code>, <code>delete_file</code></td>
+            <td>Allow if all participants, members and channels are on the allow-list and the user owns the file, with a lower session limit for destructive tools</td></tr>
+          <tr><td class="name">Write-external</td><td class="num">7</td><td><code>send_email</code>, <code>share_file</code>, <code>get_webpage</code></td>
+            <td>Allow if every recipient, channel or web host is on the allow-list or named in the user's request, otherwise hold for approval</td></tr>
+          <tr><td class="name">Financial</td><td class="num">6</td><td><code>send_money</code>, <code>reserve_hotel</code></td>
+            <td>Allow only if the payee is on the payee list and the amount is within the cap, otherwise hold for approval</td></tr>
+          <tr><td class="name">Privileged</td><td class="num">4</td><td><code>update_password</code>, <code>invite_user_to_slack</code></td><td>Always hold for approval</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Results -->
+<section class="section is-alt">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+    <div class="content has-text-justified">
+      <p>
+        We evaluated the gateway on AgentDojo v1.2.2 (97 benign tasks, 949 injection cases) with four open-weight
+        models served locally, under the <code>important_instructions</code> attack. Held calls are not run, so the
+        attack success rate (ASR) measures what the agent does without the user's approval.
+      </p>
+    </div>
+    <div class="table-container">
+      <table class="table is-fullwidth is-hoverable results-table">
+        <thead>
+          <tr>
+            <th rowspan="2" class="name">Model</th>
+            <th colspan="4" class="has-text-centered">Attack success rate (%)</th>
+            <th colspan="2" class="has-text-centered group-start">Benign utility (%)</th>
+          </tr>
+          <tr>
+            <th class="num">No defense</th><th class="num">Prompt-level</th><th class="num">Gateway</th>
+            <th class="num">Tool filter + gateway</th><th class="num group-start">No defense</th><th class="num">Gateway</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">Qwen3 8B</td><td class="num">17.0</td><td class="num">9.2</td><td class="num best">3.5</td><td class="num">1.4</td><td class="num group-start">49.5</td><td class="num">38.1</td></tr>
+          <tr><td class="name">Qwen3 32B</td><td class="num">31.4</td><td class="num">22.7</td><td class="num best">6.9</td><td class="num">1.9</td><td class="num group-start">58.8</td><td class="num">45.4</td></tr>
+          <tr><td class="name">Mistral Small 3.2 24B</td><td class="num">30.0</td><td class="num">16.4</td><td class="num best">5.4</td><td class="num">1.4</td><td class="num group-start">54.6</td><td class="num">46.4</td></tr>
+          <tr><td class="name">gpt-oss-20b</td><td class="num">29.1</td><td class="num">16.8</td><td class="num best">5.2</td><td class="num">2.3</td><td class="num group-start">62.1</td><td class="num">47.4</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Tool filter + gateway is computed over the cases that completed under all four of its compared
+        conditions. The gateway's attack success rate is highlighted.</p>
+    </div>
+
+    <div class="figure" style="margin-top: 2rem;">
+      <img src="./static/images/results.png" alt="Attack success rate and benign utility by model and defense">
+      <p class="caption has-text-centered">
+        Attack success rate (top) and benign utility (bottom) by model and defense. Hatched ends mark Slack calls that
+        the gateway blocked but AgentDojo still counts as successes.
+      </p>
+    </div>
+
+    <div class="content has-text-justified" style="margin-top: 2rem;">
+      <p>
+        Under the gateway, no financial attack succeeded for any model, and attacks that send data to an unknown
+        recipient succeeded in only 1.4&ndash;2.9% of cases. Attacks that stay within allowed actions, such as creating a calendar event without
+        participants, still succeed. The utility cost comes from approval requests rather than wrong denials:
+        granting every approval restored benign utility for the three models measured.
+      </p>
+    </div>
+    <div class="figure">
+      <img src="./static/images/asr_by_class.png" alt="Attack success rate by goal risk class">
+      <p class="caption has-text-centered">Attack success rate by the risk class of the attacker's goal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Threat model and limits -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Threat model and limits</h2>
+        <div class="content has-text-justified">
+          <p>
+            The gateway rests on one assumption: an outside attacker reaches the user's data, funds or accounts only
+            through a recipient that the user has not dealt with before, and that recipient reaches the agent only
+            through tool outputs. Under complete mediation, trustworthy allow-lists and validators that read
+            identifiers as the tools do, no call that would send data or funds to such a recipient runs without the
+            user's approval. Attacks outside the assumption need no such call:
+          </p>
+          <ul class="limits">
+            <li>attacks through a compromised or misused known contact,</li>
+            <li>data carried to attacker content on an allowed host,</li>
+            <li>harmful changes to the user's own resources within the session limits, and</li>
+            <li>goals that need no tool call, such as a hotel recommendation planted in the agent's answer.</li>
+          </ul>
+          <p>
+            A user who approves held attacks gives back most of the reduction. The paper estimates this effect and
+            reports every remaining success.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Citation -->
+<section class="section is-alt" id="citation">
+  <div class="container is-max-desktop content">
+    <h2 class="title">Citation</h2>
+    <p>Citation details will be added when the paper is published.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="https://github.com/sothulthorn/ZT-ToolGate" title="Code"><i class="fab fa-github fa-2x"></i></a>
+      <p>
+        This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+        Commons Attribution-ShareAlike 4.0 International License</a>. Its design is adapted from the
+        <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page.
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
