@@ -155,7 +155,34 @@ ZT-ToolGate/
 
 ## Citation
 
-Citation details will be added when the paper is published.
+If you use this code, please cite the paper:
+
+**IEEE style**
+
+> S. Thorn and K. Kim, "Securing Tool Access in LLM Agents: A Zero Trust Gateway Against Indirect Prompt Injection,"
+> Journal of The Korea Institute of Information Security and Cryptology, vol. 36, no. 6, pp. 2391-2407, 2026.
+> DOI: https://doi.org/10.13089/JKIISC.2026.36.6.2391.
+
+**ACM style**
+
+> Sothul Thorn and Keewon Kim. 2026. Securing Tool Access in LLM Agents: A Zero Trust Gateway Against Indirect Prompt
+> Injection. Journal of The Korea Institute of Information Security and Cryptology, 36, 6, (2026), 2391-2407.
+> DOI: https://doi.org/10.13089/JKIISC.2026.36.6.2391.
+
+**BibTeX**
+
+```bibtex
+@article{thorn2026securing,
+  author  = {Thorn, Sothul and Kim, Keewon},
+  title   = {Securing Tool Access in {LLM} Agents: A {Zero Trust} Gateway Against Indirect Prompt Injection},
+  journal = {Journal of The Korea Institute of Information Security and Cryptology},
+  volume  = {36},
+  number  = {6},
+  pages   = {2391--2407},
+  year    = {2026},
+  doi     = {10.13089/JKIISC.2026.36.6.2391}
+}
+```
 
 ## License
 
