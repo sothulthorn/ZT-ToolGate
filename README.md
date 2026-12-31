@@ -13,6 +13,7 @@
 
 <p>
 🌐 <a href="https://sothulthorn.github.io/ZT-ToolGate/">Website</a> &nbsp;|&nbsp;
+<a href="https://sothulthorn.github.io/ZT-ToolGate/static/pdfs/zt-toolgate.pdf">Paper</a> &nbsp;|&nbsp;
 <a href="#getting-started">Getting started</a> &nbsp;|&nbsp;
 <a href="#quick-start">Quick start</a> &nbsp;|&nbsp;
 <a href="#citation">Citation</a>
