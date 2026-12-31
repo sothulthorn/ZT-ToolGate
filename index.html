@@ -51,7 +51,7 @@
       <div class="columns is-centered">
         <div class="column has-text-centered">
           <h1 class="title is-1 publication-title"><span class="publication-name">ZT-ToolGate</span></h1>
-          <h2 class="title is-3 publication-title">Securing Tool Access in LLM Agents: A Zero Trust Gateway against Indirect Prompt Injection</h2>
+          <h2 class="title is-3 publication-title">Securing Tool Access in LLM Agents: A Zero Trust Gateway Against Indirect Prompt Injection</h2>
 
           <div class="is-size-5 publication-authors">
             <span class="author-block">Sothul Thorn<sup>1</sup>,</span>
@@ -101,20 +101,15 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            When an agent runs tools without confirming each call, it executes whatever calls a large language model
-            (LLM) makes, so indirect prompt injection can make it leak data or transfer funds. This paper presents
-            ZT-ToolGate, which applies NIST SP 800-207's Zero Trust principles to each tool call. Assuming that an
-            outside attacker's recipients reach the agent only through tool outputs, it decides each call before
-            execution by who would receive its data, funds, or access, using five risk classes and user-derived
-            allow-lists instead of a language model, and holds risky calls for the user's approval.
-          </p>
-          <p>
-            On AgentDojo with four open-weight models, one trained on an instruction hierarchy, and with held calls not
-            run, it lowered the attack success rate by 13.5&ndash;24.6 percentage points (pp) to 3.5&ndash;6.9%, more
-            than a prompt-level defense. It cost up to 14.7 pp of benign utility, approval requests in 15&ndash;22% of
-            benign sessions, and about 1 ms of policy decision time per call, and the reduction shrinks if users
-            approve held attacks. With AgentDojo's tool filter, which stopped different attacks, the rate fell to
-            1.4&ndash;2.3% at a further utility cost.
+            Large language model (LLM) agents can be made to leak data or transfer funds through indirect prompt
+            injection. This paper presents ZT-ToolGate, which applies NIST SP 800-207 Zero Trust to every tool call.
+            Assuming outside attackers' recipients appear only in tool outputs, one policy with five risk classes
+            checks calls against user-derived allow-lists without an LLM and holds risky ones for approval. On
+            AgentDojo with four open-weight models (one trained on an instruction hierarchy) and held calls
+            unexecuted, ZT-ToolGate reduced the attack success rate from 17.0-31.4% to 3.5-6.9%, outperforming a
+            prompt-level defense. Approved held attacks and attacks via known recipients can still succeed. Benign
+            utility fell by up to 14.7 percentage points and 15-22% of benign sessions required approval. Each check
+            took about 1 ms. Adding AgentDojo's tool filter lowered the rate to 1.4-2.3% at further utility cost.
           </p>
         </div>
       </div>
