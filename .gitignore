@@ -17,3 +17,6 @@ mcp/
 smoke/
 variance/
 results/
+
+# Local copy of the paper (the PDF is hosted on the website branch)
+/paper/
